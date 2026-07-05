@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alentura — Animação Turística em Mértola, Baixo Alentejo</title>
+<meta name="description" content="Alentura é uma empresa de animação turística sediada em Mértola, Baixo Alentejo. Kayak, escalada, rappel, observação de pássaros, stargazing e muito mais. Explore e Descubra na Alentura.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================================
+   ALENTURA — FOLHA DE ESTILOS
+   Empresa de Animação Turística · Mértola, Baixo Alentejo
+   Estrutura: Tokens → Reset → Utilitários → Componentes → Responsividade
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   1. TOKENS DE DESIGN
+   --------------------------------------------------------------------------- */
+:root{
+  /* Cores da marca */
+  --c-forest:        #1f4a3d;   /* verde principal — montanhas, ação primária   */
+  --c-forest-light:  #2f6b52;
+  --c-forest-pale:   #e7f0ea;
+  --c-river:         #1c3a52;   /* azul — rio Guadiana, marca de água do logótipo */
+  --c-river-light:   #2c5478;
+  --c-gold:          #c9963c;   /* dourado — estrela do logótipo, CTAs           */
+  --c-gold-light:    #e0b262;
+  --c-gold-dark:     #a87a2c;
+  --c-earth:         #4a4233;   /* castanho-terra — sustentabilidade             */
+  --c-cream:         #faf6ee;   /* branco quente — base                          */
+  --c-sand:          #f1e8d6;
+  --c-white:         #ffffff;
+  --c-ink:           #20251f;
+  --c-ink-soft:      #5c6359;
+  --c-line:          #e3dac6;
+
+  /* Tipografia */
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout */
+  --container-width: 1200px;
+  --section-padding: clamp(64px, 9vw, 112px);
+
+  /* Raios */
+  --radius-pill: 999px;
+  --radius-lg: 22px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 12px rgba(20,28,20,.07);
+  --shadow-md: 0 14px 34px rgba(20,28,20,.10);
+  --shadow-lg: 0 28px 64px rgba(20,28,20,.16);
+
+  /* Movimento */
+  --ease: cubic-bezier(.25,.8,.25,1);
+  --t-fast: .2s;
+  --t-med: .45s;
+}
+
+/* ---------------------------------------------------------------------------
+   2. RESET & BASE
+   --------------------------------------------------------------------------- */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+body{
+  font-family:var(--font-body);
+  background:var(--c-cream);
+  color:var(--c-ink);
+  font-size:16px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+ul,ol{ list-style:none; }
+button{ font-family:inherit; cursor:pointer; background:none; border:none; }
+input,select,textarea{ font-family:inherit; }
+svg{ flex-shrink:0; }
+.icon-sprite{ position:absolute; width:0; height:0; overflow:hidden; }
+
+:focus-visible{ outline:2px solid var(--c-gold); outline-offset:3px; border-radius:4px; }
+
+.skip-link{
+  position:absolute; left:-999px; top:auto;
+  background:var(--c-forest); color:#fff;
+  padding:12px 20px; border-radius:var(--radius-sm);
+  z-index:1000; font-weight:600; font-size:14px;
+}
+.skip-link:focus{ left:16px; top:16px; }
+
+/* ---------------------------------------------------------------------------
+   3. UTILITÁRIOS
+   --------------------------------------------------------------------------- */
+.container{ max-width:var(--container-width); margin:0 auto; padding:0 28px; }
+
+.section{ padding:var(--section-padding) 0; }
+.section-cream{ background:var(--c-cream); }
+.section-white{ background:var(--c-white); }
+
+.section-head{ max-width:620px; margin:0 auto 48px; text-align:center; }
+.section-head .section-sub{ margin:0 auto; }
+
+.eyebrow{
+  display:inline-block; font-size:12.5px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase;
+  color:var(--c-gold-dark); margin-bottom:14px;
+}
+.eyebrow-light{ color:var(--c-gold-light); }
+
+.section-title{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(28px,3.4vw,42px); color:var(--c-forest);
+  line-height:1.15; margin-bottom:14px;
+}
+.section-sub{ color:var(--c-ink-soft); font-size:16px; line-height:1.7; max-width:560px; }
+
+/* Botões */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px;
+  padding:15px 30px; border-radius:var(--radius-pill);
+  font-weight:600; font-size:15px; border:1.5px solid transparent;
+  transition:transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease),
+             background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+             color var(--t-fast) var(--ease);
+  white-space:nowrap;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn:active{ transform:translateY(0); }
+.btn svg{ transition:transform var(--t-fast) var(--ease); }
+.btn:hover svg{ transform:translateX(2px); }
+
+.btn-gold{ background:var(--c-gold); color:#fff; box-shadow:0 10px 22px rgba(201,150,60,.32); }
+.btn-gold:hover{ background:var(--c-gold-dark); box-shadow:0 12px 28px rgba(201,150,60,.42); }
+
+.btn-forest{ background:var(--c-forest); color:#fff; box-shadow:0 10px 22px rgba(31,74,61,.28); }
+.btn-forest:hover{ background:#163a30; }
+
+.btn-outline-light{ border-color:rgba(255,255,255,.55); color:#fff; }
+.btn-outline-light:hover{ background:rgba(255,255,255,.14); border-color:#fff; }
+
+.btn-outline-forest{ border-color:var(--c-forest); color:var(--c-forest); }
+.btn-outline-forest:hover{ background:var(--c-forest); color:#fff; }
+
+.btn-sm{ padding:10px 22px; font-size:13px; }
+.btn-block{ width:100%; }
+
+/* Revelação ao scroll (ver script.js) */
+[data-reveal]{
+  opacity:0; transform:translateY(28px);
+  transition:opacity .8s var(--ease), transform .8s var(--ease);
+}
+[data-reveal].is-visible{ opacity:1; transform:translateY(0); }
+
+/* ---------------------------------------------------------------------------
+   4. CABEÇALHO
+   --------------------------------------------------------------------------- */
+.site-header{
+  position:fixed; inset:0 0 auto 0; z-index:300;
+  padding:20px 0;
+  transition:background var(--t-med) var(--ease), padding var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+.site-header.is-scrolled{
+  background:rgba(250,246,238,.94); backdrop-filter:blur(10px);
+  box-shadow:var(--shadow-sm); padding:13px 0;
+}
+.header-inner{
+  max-width:var(--container-width); margin:0 auto; padding:0 28px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+}
+.brand{ display:flex; align-items:center; gap:10px; color:#fff; transition:color var(--t-fast); }
+.site-header.is-scrolled .brand{ color:var(--c-forest); }
+.brand-mark{ width:32px; height:32px; flex-shrink:0; }
+.brand-text{ display:flex; flex-direction:column; line-height:1.15; }
+.brand-name{ font-family:var(--font-display); font-size:21px; font-weight:700; letter-spacing:.01em; }
+.brand-tag{ font-size:9.5px; letter-spacing:.13em; text-transform:uppercase; opacity:.75; }
+
+.main-nav{ display:flex; gap:30px; font-size:14px; font-weight:600; }
+.main-nav a{ position:relative; color:#fff; opacity:.92; padding:4px 0; transition:opacity var(--t-fast); }
+.site-header.is-scrolled .main-nav a{ color:var(--c-ink); }
+.main-nav a::after{
+  content:''; position:absolute; left:0; bottom:-3px; width:0; height:2px;
+  background:var(--c-gold); transition:width var(--t-fast) var(--ease);
+}
+.main-nav a:hover{ opacity:1; }
+.main-nav a:hover::after{ width:100%; }
+
+.header-actions{ display:flex; align-items:center; gap:16px; }
+
+.nav-toggle{
+  display:none; flex-direction:column; justify-content:center; gap:5px;
+  width:38px; height:38px;
+}
+.nav-toggle span{
+  display:block; width:100%; height:2px; border-radius:2px; background:#fff;
+  transition:transform var(--t-fast), opacity var(--t-fast), background var(--t-fast);
+}
+.site-header.is-scrolled .nav-toggle span{ background:var(--c-ink); }
+.nav-toggle.is-active span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.nav-toggle.is-active span:nth-child(2){ opacity:0; }
+.nav-toggle.is-active span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+/* ---------------------------------------------------------------------------
+   5. HERO
+   --------------------------------------------------------------------------- */
+.hero{
+  position:relative; min-height:100vh; display:flex; flex-direction:column;
+  justify-content:center; overflow:hidden; color:#fff;
+}
+.hero-media{ position:absolute; inset:0; z-index:0; }
+.hero-media img{ width:100%; height:100%; object-fit:cover; }
+.hero-overlay{
+  position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(13,26,21,.6) 0%, rgba(13,26,21,.32) 42%, rgba(13,26,21,.8) 100%);
+}
+.hero-content{
+  position:relative; z-index:1; max-width:680px; width:100%;
+  margin:0 auto; padding:170px 28px 130px;
+}
+.hero-title{
+  font-family:var(--font-display); font-weight:600;
+  font-size:clamp(38px,6vw,68px); line-height:1.08;
+  margin-bottom:22px; text-shadow:0 4px 28px rgba(0,0,0,.3);
+}
+.hero-subtitle{
+  font-size:18px; line-height:1.75; opacity:.94; max-width:520px; margin-bottom:38px;
+}
+.hero-actions{ display:flex; gap:16px; flex-wrap:wrap; }
+
+.hero-marquee{
+  position:relative; z-index:1; overflow:hidden;
+  border-top:1px solid rgba(255,255,255,.16);
+  background:rgba(13,26,21,.32); backdrop-filter:blur(6px);
+  padding:17px 0;
+}
+.marquee-track{
+  display:flex; gap:14px; white-space:nowrap;
+  font-size:13px; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+  opacity:.85; width:max-content;
+  animation:marquee 34s linear infinite;
+}
+.marquee-track span{ flex-shrink:0; }
+
+@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+.scroll-cue{
+  position:absolute; left:50%; bottom:86px; transform:translateX(-50%);
+  z-index:1; color:#fff; opacity:.85;
+  animation:bob 2.4s ease-in-out infinite;
+}
+@keyframes bob{ 0%,100%{ transform:translate(-50%,0); } 50%{ transform:translate(-50%,8px); } }
+
+/* ---------------------------------------------------------------------------
+   6. FAIXA DE CONFIANÇA
+   --------------------------------------------------------------------------- */
+.trust-bar{ background:var(--c-forest); padding:38px 0; }
+.trust-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+.trust-item{ text-align:center; color:#fff; display:flex; flex-direction:column; gap:6px; }
+.trust-num{ font-family:var(--font-display); font-size:34px; font-weight:700; color:var(--c-gold-light); }
+.trust-label{ font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; opacity:.8; }
+
+/* ---------------------------------------------------------------------------
+   7. SOBRE
+   --------------------------------------------------------------------------- */
+.about-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:64px; align-items:start; }
+.about-text .lede{ font-size:18.5px; font-weight:500; color:var(--c-forest); margin-bottom:18px; line-height:1.6; }
+.about-text p{ color:var(--c-ink-soft); margin-bottom:16px; font-size:15.5px; line-height:1.85; }
+.reg-badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--c-forest-pale); color:var(--c-forest);
+  border:1px solid #cfe2d6; padding:10px 18px;
+  border-radius:var(--radius-pill); font-size:13px; font-weight:700; margin-top:6px;
+}
+
+.about-pillars{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.pillar{
+  padding:28px 22px; border-radius:var(--radius-lg); color:#fff;
+  transition:transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.pillar:hover{ transform:translateY(-6px); box-shadow:var(--shadow-md); }
+.pillar svg{ margin-bottom:14px; opacity:.95; }
+.pillar h3{ font-family:var(--font-display); font-size:18px; font-weight:600; margin-bottom:8px; }
+.pillar p{ font-size:13px; line-height:1.6; opacity:.88; }
+.pillar-forest{ background:var(--c-forest); }
+.pillar-gold{ background:var(--c-gold-dark); }
+.pillar-river{ background:var(--c-river); }
+.pillar-ink{ background:var(--c-earth); }
+
+/* ---------------------------------------------------------------------------
+   8. FILTROS DE ATIVIDADES
+   --------------------------------------------------------------------------- */
+.filter-tabs{ display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:44px; }
+.filter-tab{
+  padding:11px 24px; border-radius:var(--radius-pill);
+  border:1.5px solid var(--c-line); background:var(--c-white);
+  color:var(--c-ink-soft); font-size:14px; font-weight:600;
+  transition:all var(--t-fast) var(--ease);
+}
+.filter-tab:hover{ border-color:var(--c-forest); color:var(--c-forest); }
+.filter-tab.is-active{ background:var(--c-forest); border-color:var(--c-forest); color:#fff; }
+
+/* ---------------------------------------------------------------------------
+   9. CARTÕES DE ATIVIDADES
+   --------------------------------------------------------------------------- */
+.activities-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:28px; }
+
+.activity-card{
+  background:var(--c-white); border:1px solid var(--c-line);
+  border-radius:var(--radius-lg); overflow:hidden;
+  box-shadow:var(--shadow-sm); display:flex; flex-direction:column;
+  transition:transform var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease);
+  opacity:0; transform:translateY(20px);
+  animation:cardIn .6s var(--ease) forwards;
+}
+@keyframes cardIn{ to{ opacity:1; transform:translateY(0); } }
+.activity-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-md); }
+
+.activity-card-image{ position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--c-forest-pale); }
+.activity-card-image img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+.activity-card:hover .activity-card-image img{ transform:scale(1.08); }
+
+.activity-tag{
+  display:inline-block; padding:5px 14px; border-radius:var(--radius-pill);
+  font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:#fff;
+}
+.activity-card-image .activity-tag{ position:absolute; top:14px; left:14px; backdrop-filter:blur(4px); }
+.tag-aventura{ background:rgba(201,150,60,.94); }
+.tag-natureza{ background:rgba(31,74,61,.94); }
+.tag-noturna{ background:rgba(28,58,82,.94); }
+
+.activity-duration-badge{
+  position:absolute; top:14px; right:14px;
+  background:rgba(255,255,255,.94); color:var(--c-ink);
+  font-size:11px; font-weight:700; padding:5px 12px;
+  border-radius:var(--radius-pill); display:flex; align-items:center; gap:5px;
+}
+
+.activity-card-body{ padding:22px; display:flex; flex-direction:column; gap:12px; flex:1; }
+.activity-card-title{ font-family:var(--font-display); font-size:19px; font-weight:600; color:var(--c-forest); }
+.activity-card-desc{ font-size:13.5px; color:var(--c-ink-soft); line-height:1.65; flex:1; }
+
+.activity-card-meta{
+  display:flex; align-items:center; justify-content:space-between;
+  padding-top:13px; border-top:1px solid var(--c-line);
+}
+.activity-price{ font-family:var(--font-display); font-size:18px; font-weight:700; color:var(--c-gold-dark); }
+.activity-price small{ font-family:var(--font-body); font-size:11px; font-weight:600; color:var(--c-ink-soft); }
+
+.difficulty{ display:flex; align-items:center; gap:7px; font-size:11px; font-weight:600; color:var(--c-ink-soft); }
+.difficulty-dots{ display:flex; gap:3px; }
+.difficulty-dots i{ width:6px; height:6px; border-radius:50%; background:var(--c-line); display:block; }
+.difficulty-dots i.is-filled{ background:var(--c-gold); }
+
+.card-more-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  width:100%; padding:11px; border-radius:var(--radius-pill);
+  border:1.5px solid var(--c-forest); color:var(--c-forest);
+  font-weight:700; font-size:13px; background:transparent;
+  transition:all var(--t-fast) var(--ease);
+}
+.card-more-btn:hover{ background:var(--c-forest); color:#fff; }
+.card-more-btn svg{ transition:transform var(--t-fast) var(--ease); }
+.card-more-btn:hover svg{ transform:translateX(2px); }
+
+.no-results{
+  text-align:center; padding:60px 20px; color:var(--c-ink-soft);
+  grid-column:1/-1; font-size:15px;
+}
+
+/* ---------------------------------------------------------------------------
+   10. MODAL DE ATIVIDADE
+   --------------------------------------------------------------------------- */
+.modal-overlay{
+  position:fixed; inset:0; z-index:600;
+  display:flex; align-items:center; justify-content:center; padding:24px;
+  background:rgba(13,20,16,.58); backdrop-filter:blur(3px);
+  opacity:0; visibility:hidden; transition:opacity var(--t-med) var(--ease), visibility var(--t-med);
+}
+.modal-overlay[hidden]{ display:none; }
+.modal-overlay.is-open{ opacity:1; visibility:visible; }
+
+.modal-panel{
+  position:relative; background:var(--c-cream); border-radius:var(--radius-lg);
+  max-width:760px; width:100%; max-height:88vh; overflow-y:auto;
+  box-shadow:var(--shadow-lg);
+  transform:translateY(26px) scale(.97); opacity:0;
+  transition:transform var(--t-med) var(--ease), opacity var(--t-med) var(--ease);
+}
+.modal-overlay.is-open .modal-panel{ transform:translateY(0) scale(1); opacity:1; }
+
+.modal-close{
+  position:absolute; top:18px; right:18px; z-index:2;
+  width:38px; height:38px; border-radius:50%;
+  background:var(--c-white); border:1px solid var(--c-line); color:var(--c-ink);
+  display:flex; align-items:center; justify-content:center;
+  transition:background var(--t-fast), color var(--t-fast), transform var(--t-fast);
+}
+.modal-close:hover{ background:var(--c-forest); color:#fff; transform:rotate(90deg); }
+
+.modal-body{ padding:38px; }
+
+.modal-gallery{
+  display:grid; grid-template-columns:1.6fr 1fr; gap:10px;
+  margin-bottom:26px; border-radius:var(--radius-md); overflow:hidden;
+}
+.modal-gallery-main{ grid-row:1/3; aspect-ratio:4/5; overflow:hidden; background:var(--c-forest-pale); }
+.modal-gallery-thumbs{ display:grid; grid-template-rows:1fr 1fr; gap:10px; }
+.modal-gallery-thumbs > div{ aspect-ratio:1/1; overflow:hidden; background:var(--c-forest-pale); }
+.modal-gallery img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+.activity-tag.is-static{ position:static; margin-bottom:12px; }
+
+.modal-title{ font-family:var(--font-display); font-size:28px; font-weight:600; color:var(--c-forest); margin-bottom:8px; }
+.modal-meta-row{ display:flex; gap:18px; flex-wrap:wrap; color:var(--c-ink-soft); font-size:13.5px; font-weight:600; margin-bottom:20px; }
+.modal-meta-row span{ display:flex; align-items:center; gap:6px; }
+.modal-meta-row svg{ color:var(--c-gold-dark); }
+.modal-desc{ color:var(--c-ink-soft); font-size:15px; line-height:1.85; margin-bottom:26px; }
+
+.modal-info-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:26px; }
+.modal-info-item{ background:var(--c-white); border:1px solid var(--c-line); border-radius:var(--radius-md); padding:14px 16px; }
+.modal-info-label{
+  display:flex; align-items:center; gap:6px; font-size:11px; font-weight:700;
+  text-transform:uppercase; letter-spacing:.06em; color:var(--c-ink-soft); margin-bottom:6px;
+}
+.modal-info-label svg{ color:var(--c-gold-dark); }
+.modal-info-value{ font-size:14px; font-weight:600; color:var(--c-forest); line-height:1.4; }
+
+.modal-testimonials{ margin-bottom:26px; }
+.testimonial-title{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--c-ink-soft); margin-bottom:12px; }
+.testimonial{
+  background:var(--c-white); border:1px solid var(--c-line); border-left:3px solid var(--c-gold);
+  border-radius:var(--radius-sm); padding:14px 16px; margin-bottom:10px;
+  font-size:13.5px; color:var(--c-ink-soft); line-height:1.65; font-style:italic;
+}
+.testimonial cite{ display:block; margin-top:6px; font-size:12.5px; font-style:normal; font-weight:700; color:var(--c-forest); }
+
+.modal-price-row{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  background:var(--c-forest-pale); border-radius:var(--radius-md);
+  padding:18px 20px; margin-bottom:18px;
+}
+.modal-price{ font-family:var(--font-display); font-size:24px; font-weight:700; color:var(--c-forest); }
+.modal-price small{ font-family:var(--font-body); font-size:12px; font-weight:600; color:var(--c-ink-soft); }
+.modal-book-btn{ width:100%; }
+
+/* ---------------------------------------------------------------------------
+   11. PACOTES
+   --------------------------------------------------------------------------- */
+.packages-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:26px; }
+
+.package-card{
+  position:relative; background:var(--c-white); border:1.5px solid var(--c-line);
+  border-radius:var(--radius-lg); padding:32px 28px;
+  display:flex; flex-direction:column;
+  transition:transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), border-color var(--t-fast);
+}
+.package-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); }
+.package-card.is-featured{ border-color:var(--c-gold); box-shadow:0 16px 38px rgba(201,150,60,.2); }
+
+.package-badge{
+  position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+  background:var(--c-gold); color:#fff; padding:6px 18px;
+  border-radius:var(--radius-pill); font-size:11px; font-weight:700;
+  letter-spacing:.03em; white-space:nowrap; box-shadow:0 8px 18px rgba(201,150,60,.4);
+}
+
+.package-icon{
+  width:52px; height:52px; border-radius:14px; background:var(--c-forest-pale);
+  color:var(--c-forest); display:flex; align-items:center; justify-content:center;
+  margin-bottom:18px;
+}
+.package-name{ font-family:var(--font-display); font-size:21px; font-weight:600; color:var(--c-forest); margin-bottom:10px; }
+
+.package-price-row{ display:flex; align-items:baseline; gap:6px; margin-bottom:18px; flex-wrap:wrap; }
+.package-price{
+  font-family:var(--font-display); font-size:30px; font-weight:700; color:var(--c-gold-dark);
+  transition:opacity .25s var(--ease), transform .25s var(--ease);
+}
+.package-price.is-updating{ opacity:0; transform:translateY(4px); }
+.package-price-currency{ font-family:var(--font-body); font-size:15px; color:var(--c-ink-soft); font-weight:600; }
+.package-price-suffix{ font-size:12px; color:var(--c-ink-soft); font-weight:500; }
+
+.package-options{ background:var(--c-cream); border:1px solid var(--c-line); border-radius:var(--radius-md); padding:16px; margin-bottom:20px; }
+.package-options-title{ font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--c-ink-soft); margin-bottom:10px; }
+.option-row{ display:flex; gap:8px; flex-wrap:wrap; }
+.opt-btn{
+  flex:1; min-width:90px; padding:8px 10px; border-radius:var(--radius-pill);
+  border:1.5px solid var(--c-line); background:var(--c-white);
+  font-size:11.5px; font-weight:700; color:var(--c-ink-soft);
+  transition:all var(--t-fast);
+}
+.opt-btn:hover{ border-color:var(--c-forest); color:var(--c-forest); }
+.opt-btn.is-active{ background:var(--c-forest); border-color:var(--c-forest); color:#fff; }
+
+.package-allinclusive{
+  background:var(--c-forest-pale); color:var(--c-forest); border-radius:var(--radius-md);
+  padding:12px 16px; font-size:13px; font-weight:600; margin-bottom:20px;
+  display:flex; align-items:center; gap:8px;
+}
+
+.package-items{ display:flex; flex-direction:column; margin-bottom:24px; flex:1; }
+.package-items li{
+  display:flex; gap:10px; align-items:flex-start; font-size:13.5px;
+  color:var(--c-ink-soft); padding:9px 0; border-bottom:1px solid var(--c-line);
+}
+.package-items li:last-child{ border-bottom:none; }
+.package-items li svg{ flex-shrink:0; margin-top:2px; color:var(--c-forest); }
+.package-items li.is-optional{ color:#a8a294; font-style:italic; }
+.package-items li.is-optional svg{ color:#c9c2ab; }
+.package-items li strong{ color:var(--c-forest); font-weight:600; font-style:normal; }
+
+.package-btn{ width:100%; margin-top:auto; }
+
+.packages-note{ text-align:center; color:var(--c-ink-soft); font-size:13.5px; line-height:1.85; margin-top:34px; }
+
+/* ---------------------------------------------------------------------------
+   12. PROCESSO
+   --------------------------------------------------------------------------- */
+.process-steps{ display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:72px; }
+.process-step{ text-align:center; padding:0 10px; position:relative; }
+.process-step:not(:last-child)::after{
+  content:''; position:absolute; top:23px; left:100%; width:100%; max-width:40px;
+  height:1px; background:var(--c-line);
+}
+.step-num{
+  width:46px; height:46px; border-radius:50%; background:var(--c-forest); color:#fff;
+  font-family:var(--font-display); font-size:18px; font-weight:700;
+  display:flex; align-items:center; justify-content:center; margin:0 auto 16px;
+  box-shadow:0 8px 18px rgba(31,74,61,.28);
+}
+.process-step h3{ font-family:var(--font-display); font-size:15px; font-weight:600; color:var(--c-forest); margin-bottom:6px; }
+.process-step p{ font-size:12.5px; color:var(--c-ink-soft); line-height:1.6; }
+
+/* ---------------------------------------------------------------------------
+   13. RESERVAS — CALENDÁRIO E FORMULÁRIO
+   --------------------------------------------------------------------------- */
+.booking-grid{ display:grid; grid-template-columns:1fr 1.2fr; gap:56px; align-items:start; }
+.booking-subtitle{ font-family:var(--font-display); font-size:19px; font-weight:600; color:var(--c-forest); margin-bottom:22px; text-align:center; }
+
+.calendar{ background:var(--c-white); border:1px solid var(--c-line); border-radius:var(--radius-lg); padding:26px; box-shadow:var(--shadow-sm); }
+.calendar-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; font-weight:700; color:var(--c-forest); font-size:15px; }
+.calendar-nav{
+  width:32px; height:32px; border-radius:50%; background:var(--c-forest-pale); color:var(--c-forest);
+  display:flex; align-items:center; justify-content:center; transition:background var(--t-fast), color var(--t-fast);
+}
+.calendar-nav svg{ transform:rotate(180deg); }
+.calendar-nav-next svg{ transform:none; }
+.calendar-nav:hover{ background:var(--c-forest); color:#fff; }
+
+.calendar-weekdays{ display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:8px; }
+.calendar-weekdays span{ text-align:center; font-size:10.5px; font-weight:700; color:var(--c-ink-soft); text-transform:uppercase; }
+
+.calendar-days{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; }
+.calendar-day{
+  text-align:center; padding:10px 0; border-radius:10px; font-size:13px; font-weight:600;
+  border:1.5px solid transparent; transition:all var(--t-fast);
+}
+.calendar-day.is-empty{ visibility:hidden; cursor:default; }
+.calendar-day.is-available{ background:var(--c-forest-pale); color:var(--c-forest); cursor:pointer; }
+.calendar-day.is-available:hover{ background:var(--c-forest); color:#fff; }
+.calendar-day.is-occupied{ background:#f8eee7; color:#b5532f; text-decoration:line-through; cursor:not-allowed; font-weight:500; }
+.calendar-day.is-selected{ background:var(--c-forest); color:#fff; border-color:var(--c-gold); }
+
+.calendar-legend{ display:flex; justify-content:center; gap:18px; margin-top:16px; font-size:11.5px; color:var(--c-ink-soft); flex-wrap:wrap; }
+.calendar-legend span{ display:inline-flex; align-items:center; gap:6px; }
+.dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+.dot-available{ background:#bcdcc6; }
+.dot-occupied{ background:#f0c3ab; }
+.dot-selected{ background:var(--c-forest); }
+
+.booking-form-wrap{ max-width:560px; width:100%; }
+.booking-form{ display:flex; flex-direction:column; gap:26px; }
+.booking-form[hidden]{ display:none; }
+.form-submit{ margin-top:4px; }
+.form-fieldset{ border:none; display:flex; flex-direction:column; gap:14px; }
+.form-fieldset legend{
+  font-family:var(--font-display); font-size:12.5px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.06em; color:var(--c-gold-dark); margin-bottom:4px; padding:0;
+}
+.form-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-field{ display:flex; flex-direction:column; gap:6px; }
+.form-field label{ font-size:13px; font-weight:600; color:var(--c-forest); }
+.form-field input,
+.form-field select,
+.form-field textarea{
+  padding:13px 16px; border:1.5px solid var(--c-line); border-radius:var(--radius-sm);
+  font-size:14.5px; background:var(--c-white); color:var(--c-ink);
+  transition:border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  outline:none; border-color:var(--c-forest); box-shadow:0 0 0 4px rgba(31,74,61,.1);
+}
+.form-field select{
+  appearance:none;
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='16' height='16'%3E%3Cpath fill='none' stroke='%235c6359' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M5 9l7 7 7-7'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 14px center;
+}
+.form-field textarea{ resize:vertical; min-height:90px; }
+.form-error{ display:none; font-size:12px; color:#c0392b; font-weight:600; }
+.form-field.has-error input,
+.form-field.has-error select,
+.form-field.has-error textarea{ border-color:#c0392b; }
+.form-field.has-error .form-error{ display:block; }
+
+.form-success{ text-align:center; padding:50px 24px; }
+.success-icon{ color:var(--c-forest); background:var(--c-forest-pale); border-radius:50%; padding:16px; margin-bottom:18px; }
+.form-success h3{ font-family:var(--font-display); font-size:22px; font-weight:600; color:var(--c-forest); margin-bottom:10px; }
+.form-success p{ color:var(--c-ink-soft); font-size:14.5px; line-height:1.75; margin:0 auto 24px; max-width:380px; }
+
+/* ---------------------------------------------------------------------------
+   14. CONTACTOS
+   --------------------------------------------------------------------------- */
+.contact-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:22px; }
+.contact-card{
+  background:var(--c-white); border:1px solid var(--c-line); border-radius:var(--radius-lg);
+  padding:32px 24px; text-align:center;
+  transition:transform var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+}
+.contact-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); }
+.contact-icon{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:52px; height:52px; border-radius:50%;
+  background:var(--c-forest-pale); color:var(--c-forest); margin-bottom:16px;
+}
+.contact-card h3{ font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--c-forest); margin-bottom:8px; }
+.contact-card p{ font-size:13.5px; color:var(--c-ink-soft); line-height:1.6; }
+.contact-card a:hover{ color:var(--c-gold-dark); }
+
+/* ---------------------------------------------------------------------------
+   15. RODAPÉ
+   --------------------------------------------------------------------------- */
+.site-footer{ background:var(--c-forest); color:#fff; padding-top:64px; }
+.footer-grid{
+  display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px;
+  padding-bottom:48px; border-bottom:1px solid rgba(255,255,255,.12);
+}
+.footer-brand .brand-footer{ color:#fff; margin-bottom:16px; display:inline-flex; }
+.footer-brand p{ font-size:13px; opacity:.7; line-height:1.85; }
+.footer-social{ display:flex; gap:10px; margin-top:18px; }
+.footer-social a{
+  width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.1);
+  display:flex; align-items:center; justify-content:center; color:#fff;
+  transition:background var(--t-fast), transform var(--t-fast);
+}
+.footer-social a:hover{ background:var(--c-gold); transform:translateY(-3px); }
+
+.footer-col h4{
+  font-family:var(--font-display); font-size:12.5px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.06em; color:var(--c-gold-light); margin-bottom:16px;
+}
+.footer-col ul{ display:flex; flex-direction:column; gap:10px; }
+.footer-col li{ font-size:13.5px; opacity:.75; transition:opacity var(--t-fast); }
+.footer-col li:hover{ opacity:1; }
+.footer-col a:hover{ color:var(--c-gold-light); }
+
+.footer-bottom{
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  padding:22px 0; font-size:12px; opacity:.6;
+}
+
+/* ---------------------------------------------------------------------------
+   16. BOTÃO VOLTAR AO TOPO
+   --------------------------------------------------------------------------- */
+.back-to-top{
+  position:fixed; bottom:28px; right:28px; z-index:250;
+  width:48px; height:48px; border-radius:50%;
+  background:var(--c-forest); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:var(--shadow-md);
+  opacity:0; pointer-events:none; transform:translateY(14px);
+  transition:opacity var(--t-fast), transform var(--t-fast), background var(--t-fast);
+}
+.back-to-top.is-visible{ opacity:1; pointer-events:auto; transform:translateY(0); }
+.back-to-top:hover{ background:var(--c-gold-dark); }
+
+/* ---------------------------------------------------------------------------
+   17. RESPONSIVIDADE
+   --------------------------------------------------------------------------- */
+@media (max-width:1080px){
+  .about-grid{ grid-template-columns:1fr; }
+  .booking-grid{ grid-template-columns:1fr; }
+  .booking-calendar{ max-width:420px; margin:0 auto; width:100%; }
+}
+
+@media (max-width:900px){
+  .main-nav{
+    position:absolute; top:100%; left:0; right:0; display:none;
+    flex-direction:column; align-items:center; gap:18px;
+    background:var(--c-cream); padding:26px 0; box-shadow:var(--shadow-md);
+  }
+  .main-nav.is-open{ display:flex; }
+  .main-nav a{ color:var(--c-ink) !important; font-size:15px; }
+  .main-nav a::after{ display:none; }
+  .nav-toggle{ display:flex; }
+  .trust-grid{ grid-template-columns:repeat(2,1fr); gap:28px; }
+  .footer-grid{ grid-template-columns:1fr 1fr; gap:36px; }
+  .header-actions .btn-sm{ display:none; }
+}
+
+@media (max-width:760px){
+  .process-steps{ grid-template-columns:repeat(5,1fr); gap:4px; }
+  .process-step{ padding:0 4px; }
+  .process-step p{ display:none; }
+}
+
+@media (max-width:640px){
+  .container{ padding:0 20px; }
+  .header-inner{ padding:0 20px; }
+
+  .hero-content{ padding:140px 20px 110px; }
+  .hero-subtitle{ font-size:16px; }
+  .hero-actions{ flex-direction:column; align-items:stretch; }
+  .hero-actions .btn{ width:100%; }
+  .scroll-cue{ display:none; }
+
+  .trust-grid{ grid-template-columns:repeat(2,1fr); gap:22px; }
+  .trust-num{ font-size:28px; }
+
+  .about-pillars{ grid-template-columns:1fr 1fr; gap:14px; }
+  .pillar{ padding:22px 18px; }
+
+  .process-steps{ grid-template-columns:1fr; gap:26px; text-align:center; }
+  .process-step::after{ display:none; }
+  .process-step p{ display:block; }
+
+  .form-row{ grid-template-columns:1fr; }
+
+  .footer-grid{ grid-template-columns:1fr; gap:32px; }
+  .footer-bottom{ flex-direction:column; text-align:center; }
+
+  .modal-body{ padding:26px 20px; }
+  .modal-gallery{ grid-template-columns:1fr; }
+  .modal-gallery-main{ grid-row:auto; aspect-ratio:16/10; }
+  .modal-gallery-thumbs{ grid-template-columns:1fr 1fr; grid-template-rows:none; }
+  .modal-info-grid{ grid-template-columns:1fr; }
+  .modal-title{ font-size:23px; }
+
+  .package-options .option-row{ flex-direction:column; }
+}
+
+@media (max-width:480px){
+  .activities-grid, .packages-grid, .contact-grid{ grid-template-columns:1fr; }
+  .hero-title{ font-size:clamp(30px,9vw,40px); }
+}
+
+/* ---------------------------------------------------------------------------
+   18. MOVIMENTO REDUZIDO
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{
+    animation-duration:.01ms !important; animation-iteration-count:1 !important;
+    transition-duration:.01ms !important; scroll-behavior:auto !important;
+  }
+  [data-reveal]{ opacity:1; transform:none; }
+  .activity-card{ opacity:1; transform:none; animation:none; }
+}
+
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Saltar para o conteúdo principal</a>
+
+<!-- ============================================================
+     SPRITE DE ÍCONES — usados em toda a página através de <use>
+     ============================================================ -->
+<svg class="icon-sprite" aria-hidden="true">
+  <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M5 12c0-4.4 3.6-8 8-8 4 0 6 2 6 6 0 4.4-3.6 8-8 8-2.2 0-4-.6-5.3-1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5 19c2-4 5-9 11-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15 9l-2 6-4 2 2-6z" fill="currentColor"/></symbol>
+  <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-river" viewBox="0 0 24 24"><path d="M3 16c2 0 3-3 5-3s3 3 5 3 3-3 5-3 2 1.5 3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3 10c2 0 3-3 5-3s3 3 5 3 3-3 5-3 2 1.5 3 1.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/></symbol>
+  <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M7 3h3l1.5 4-2 1.5a11 11 0 005.5 5.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 015 5.2 2 2 0 017 3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M4.5 7l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17" cy="7" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M14 21v-7h2.4l.5-3H14V9c0-1 .3-1.7 1.8-1.7H17V4.3c-.3 0-1.3-.1-2.4-.1-2.5 0-4.1 1.5-4.1 4.2V11H8v3h2.5v7z" fill="currentColor"/></symbol>
+  <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="17" cy="9.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M15.5 19c0-2.3 1.5-4.3 4-4.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M3.5 12.4V5a1.5 1.5 0 011.5-1.5h7.4l8.1 8.1a1.5 1.5 0 010 2.1l-6.4 6.4a1.5 1.5 0 01-2.1 0l-8-8a1.5 1.5 0 01-.5-1.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="icon-gear" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 9.5h17M8 4.5v5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="icon-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2.5l2.4 6.6 7 .2-5.6 4.4 2 6.8-5.8-4-5.8 4 2-6.8-5.6-4.4 7-.2z" fill="currentColor"/></symbol>
+  <symbol id="icon-mountain" viewBox="0 0 24 24"><path d="M3 19l5-9 4 6 2-3 4 6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-flag" viewBox="0 0 24 24"><path d="M6 21V4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M6 5h11l-2.5 3L17 11H6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============================================================
+     CABEÇALHO / NAVEGAÇÃO
+     ============================================================ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#topo" class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M4 27 L13 14 L19 22 L26 9 L36 27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="26" cy="6.5" r="1.8" fill="currentColor"/>
+        <path d="M3 31c2.5 0 3.6-2 6-2s3.6 2 6 2 3.6-2 6-2 3.6 2 6 2 2.5-1.2 3.5-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name">Alentura</span>
+        <span class="brand-tag">Explore e Descubra</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#atividades">Atividades</a>
+      <a href="#pacotes">Pacotes</a>
+      <a href="#reservas">Reservas</a>
+      <a href="#contactos">Contactos</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#reservas" class="btn btn-gold btn-sm">Reservar Agora</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" id="topo">
+    <div class="hero-media" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1473091534298-04dcbce3278c?w=1920&q=80" alt="" loading="eager">
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow eyebrow-light" data-reveal>Animação Turística · Mértola, Baixo Alentejo</p>
+      <h1 class="hero-title" data-reveal>Entre o Rio,<br>a Rocha e as Estrelas</h1>
+      <p class="hero-subtitle" data-reveal>A Alentura leva-te ao coração selvagem do Baixo Alentejo: as águas serenas do Guadiana, escarpas de xisto e um dos céus mais limpos da Europa. Aventura autêntica, ao ritmo do Alentejo.</p>
+      <div class="hero-actions" data-reveal>
+        <a href="#atividades" class="btn btn-gold">Descobrir Experiências</a>
+        <a href="#reservas" class="btn btn-outline-light">Pedir Reserva</a>
+      </div>
+    </div>
+
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Kayak</span><span>·</span><span>Escalada</span><span>·</span><span>Rappel</span><span>·</span>
+        <span>Arvorismo</span><span>·</span><span>BTT</span><span>·</span><span>Tiro com Arco</span><span>·</span>
+        <span>Observação de Aves</span><span>·</span><span>Stargazing</span><span>·</span>
+        <span>Kayak</span><span>·</span><span>Escalada</span><span>·</span><span>Rappel</span><span>·</span>
+        <span>Arvorismo</span><span>·</span><span>BTT</span><span>·</span><span>Tiro com Arco</span><span>·</span>
+        <span>Observação de Aves</span><span>·</span><span>Stargazing</span><span>·</span>
+      </div>
+    </div>
+
+    <a href="#sobre" class="scroll-cue" aria-label="Descer para a secção Sobre">
+      <svg viewBox="0 0 24 24" width="22" height="22"><use href="#icon-chevron-down"></use></svg>
+    </a>
+  </section>
+
+  <!-- ============================================================
+       FAIXA DE CONFIANÇA / NÚMEROS
+       ============================================================ -->
+  <section class="trust-bar" aria-label="Números da Alentura">
+    <div class="container trust-grid">
+      <div class="trust-item" data-reveal>
+        <span class="trust-num">14</span>
+        <span class="trust-label">Experiências</span>
+      </div>
+      <div class="trust-item" data-reveal>
+        <span class="trust-num">8</span>
+        <span class="trust-label">Animadores certificados</span>
+      </div>
+      <div class="trust-item" data-reveal>
+        <span class="trust-num">6</span>
+        <span class="trust-label">Pacotes disponíveis</span>
+      </div>
+      <div class="trust-item" data-reveal>
+        <span class="trust-num">RNAAT</span>
+        <span class="trust-label">Certificação oficial</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SOBRE
+       ============================================================ -->
+  <section class="section section-cream" id="sobre">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-text" data-reveal>
+          <p class="eyebrow">A Nossa História</p>
+          <h2 class="section-title">Sobre a Alentura</h2>
+          <p class="lede">Somos uma empresa de animação turística sediada em Mértola, registada no RNAAT ao abrigo do Decreto-Lei n.º 108/2009.</p>
+          <p>A Alentura nasceu da vontade de mostrar o Baixo Alentejo como ele realmente é: selvagem, autêntico e profundamente tranquilo. Com uma equipa de animadores certificados, construímos um dos catálogos de experiências mais completos da região.</p>
+          <p>Da adrenalina do paintball, rappel e escalada à serenidade da observação de aves e da observação de estrelas — proporcionamos momentos de descoberta e ligação genuína à essência alentejana, sempre com o máximo de segurança e respeito pelo território.</p>
+          <div class="reg-badge">
+            <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-check"></use></svg>
+            Registada no RNAAT · Decreto-Lei n.º 108/2009
+          </div>
+        </div>
+
+        <div class="about-pillars" data-reveal>
+          <article class="pillar pillar-forest">
+            <svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-leaf"></use></svg>
+            <h3>Natureza</h3>
+            <p>O Vale do Guadiana e a sua biodiversidade são o palco de cada experiência que criamos.</p>
+          </article>
+          <article class="pillar pillar-gold">
+            <svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-compass"></use></svg>
+            <h3>Aventura</h3>
+            <p>Experiências genuínas, do rio à rocha, pensadas para todos os níveis de exigência.</p>
+          </article>
+          <article class="pillar pillar-river">
+            <svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-shield"></use></svg>
+            <h3>Segurança</h3>
+            <p>Equipamento homologado, seguros obrigatórios e briefings antes de cada atividade.</p>
+          </article>
+          <article class="pillar pillar-ink">
+            <svg viewBox="0 0 24 24" width="26" height="26"><use href="#icon-river"></use></svg>
+            <h3>Sustentabilidade</h3>
+            <p>Práticas responsáveis que protegem a fauna, a flora e as comunidades locais.</p>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ATIVIDADES
+       ============================================================ -->
+  <section class="section section-white" id="atividades">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Experiências Alentura</p>
+        <h2 class="section-title">Atividades</h2>
+        <p class="section-sub">Catorze experiências organizadas por tipo. Escolhe uma categoria e clica em "Ver mais" para conhecer todos os detalhes.</p>
+      </header>
+
+      <div class="filter-tabs" id="catTabs" role="tablist" aria-label="Filtrar atividades por categoria" data-reveal>
+        <button class="filter-tab is-active" data-cat="all" role="tab" aria-selected="true">Todas</button>
+        <button class="filter-tab" data-cat="aventura" role="tab" aria-selected="false">Aventura &amp; Desporto</button>
+        <button class="filter-tab" data-cat="natureza" role="tab" aria-selected="false">Natureza &amp; Cultura</button>
+        <button class="filter-tab" data-cat="noturna" role="tab" aria-selected="false">Noturnas &amp; Gourmet</button>
+      </div>
+
+      <div class="activities-grid" id="activitiesGrid"><!-- preenchido via JavaScript --></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PACOTES
+       ============================================================ -->
+  <section class="section section-cream" id="pacotes">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Para Cada Tipo de Aventura</p>
+        <h2 class="section-title">Pacotes</h2>
+        <p class="section-sub">Combina atividades, refeições e estadia. Personaliza cada pacote às tuas necessidades.</p>
+      </header>
+
+      <div class="packages-grid" id="packagesGrid" data-reveal><!-- preenchido via JavaScript --></div>
+
+      <p class="packages-note" data-reveal>Desconto de 10% para grupos com mais de 10 pessoas · Desconto de fidelização de 15% para clientes recorrentes<br>Condições especiais para seniores, associações e IPSS.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COMO FUNCIONA + RESERVAS
+       ============================================================ -->
+  <section class="section section-white" id="reservas">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Do Contacto à Aventura</p>
+        <h2 class="section-title">Como Funciona</h2>
+        <p class="section-sub">Um processo simples, seguro e rápido — em cinco passos.</p>
+      </header>
+
+      <ol class="process-steps" data-reveal>
+        <li class="process-step">
+          <span class="step-num">1</span>
+          <h3>Escolhe</h3>
+          <p>Seleciona a atividade ou pacote, a data e o número de participantes.</p>
+        </li>
+        <li class="process-step">
+          <span class="step-num">2</span>
+          <h3>Verificação</h3>
+          <p>Avaliamos condições físicas e recolhemos informação de saúde relevante.</p>
+        </li>
+        <li class="process-step">
+          <span class="step-num">3</span>
+          <h3>Pagamento</h3>
+          <p>Online ou por transferência — voucher emitido de imediato.</p>
+        </li>
+        <li class="process-step">
+          <span class="step-num">4</span>
+          <h3>Confirmação</h3>
+          <p>Seguro RNAAT confirmado e briefing de segurança agendado.</p>
+        </li>
+        <li class="process-step">
+          <span class="step-num">5</span>
+          <h3>Aventura</h3>
+          <p>Fotos, certificado e um desconto para a próxima visita.</p>
+        </li>
+      </ol>
+
+      <div class="booking-grid">
+
+        <div class="booking-calendar" data-reveal>
+          <h3 class="booking-subtitle" id="calTitle">Disponibilidade</h3>
+          <div class="calendar">
+            <div class="calendar-head">
+              <button class="calendar-nav" id="calPrev" aria-label="Mês anterior">
+                <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-arrow-right"></use></svg>
+              </button>
+              <span id="calMonthLabel">—</span>
+              <button class="calendar-nav calendar-nav-next" id="calNext" aria-label="Mês seguinte">
+                <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+            <div class="calendar-weekdays">
+              <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+            </div>
+            <div class="calendar-days" id="calDays"><!-- preenchido via JavaScript --></div>
+            <div class="calendar-legend">
+              <span><i class="dot dot-available"></i>Disponível</span>
+              <span><i class="dot dot-occupied"></i>Ocupado</span>
+              <span><i class="dot dot-selected"></i>Selecionado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-form-wrap" data-reveal>
+          <h3 class="booking-subtitle">Pedido de Reserva</h3>
+
+          <form class="booking-form" id="reservaForm" novalidate>
+
+            <fieldset class="form-fieldset">
+              <legend>Dados pessoais</legend>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="fName">Nome completo</label>
+                  <input type="text" id="fName" name="nome" placeholder="O seu nome" required>
+                  <span class="form-error">Indica o teu nome.</span>
+                </div>
+                <div class="form-field">
+                  <label for="fPhone">Telefone / WhatsApp</label>
+                  <input type="tel" id="fPhone" name="telefone" placeholder="+351 912 345 678" required>
+                  <span class="form-error">Indica um contacto válido.</span>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="fEmail">Email</label>
+                <input type="email" id="fEmail" name="email" placeholder="email@exemplo.pt" required>
+                <span class="form-error">Indica um email válido.</span>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-fieldset">
+              <legend>Detalhes da reserva</legend>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="packSelect">Atividade / Pacote</label>
+                  <select id="packSelect" name="pacote">
+                    <option>Pack Adrenalina</option>
+                    <option>Pack Natureza</option>
+                    <option>Pack Família Aventura</option>
+                    <option>Pack Teambuilding</option>
+                    <option>Fim de Semana Completo</option>
+                    <option>Pacote Escolar</option>
+                    <option>Atividade individual</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="fPart">Nº de participantes</label>
+                  <input type="number" id="fPart" name="participantes" min="1" value="2" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="dateInput">Data pretendida</label>
+                <input type="date" id="dateInput" name="data" required>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-fieldset">
+              <legend>Observações</legend>
+              <div class="form-field">
+                <label for="fNotes">Saúde, preferências, experiência anterior…</label>
+                <textarea id="fNotes" name="observacoes" rows="3" placeholder="Ex: um participante tem problemas de joelho, preferimos a manhã…"></textarea>
+              </div>
+            </fieldset>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn-forest btn-block">
+                Enviar Pedido de Reserva
+                <svg viewBox="0 0 24 24" width="16" height="16"><use href="#icon-arrow-right"></use></svg>
+              </button>
+            </div>
+          </form>
+
+          <div class="form-success" id="formSuccess" role="status" hidden>
+            <svg viewBox="0 0 24 24" width="40" height="40" class="success-icon"><use href="#icon-check"></use></svg>
+            <h3>Pedido enviado com sucesso!</h3>
+            <p>Entraremos em contacto em menos de 24 horas para confirmar a tua reserva e enviar todas as informações necessárias.</p>
+            <button class="btn btn-outline-forest" type="button" id="formReset">Fazer novo pedido</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACTOS
+       ============================================================ -->
+  <section class="section section-cream" id="contactos">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">Fala Connosco</p>
+        <h2 class="section-title">Contactos</h2>
+        <p class="section-sub">Estamos aqui para ajudar — resposta garantida em menos de 24 horas.</p>
+      </header>
+
+      <div class="contact-grid" data-reveal>
+        <article class="contact-card">
+          <span class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-pin"></use></svg></span>
+          <h3>Localização</h3>
+          <p>Mértola, Baixo Alentejo<br>Portugal</p>
+        </article>
+        <article class="contact-card">
+          <span class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-phone"></use></svg></span>
+          <h3>Telefone / WhatsApp</h3>
+          <p><a href="tel:+351912345678">+351 912 345 678</a></p>
+        </article>
+        <article class="contact-card">
+          <span class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-mail"></use></svg></span>
+          <h3>Email</h3>
+          <p><a href="mailto:info@alentura.pt">info@alentura.pt</a></p>
+        </article>
+        <article class="contact-card">
+          <span class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24"><use href="#icon-instagram"></use></svg></span>
+          <h3>Redes Sociais</h3>
+          <p>@alentura.oficial<br>Instagram · Facebook</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================================================
+     RODAPÉ
+     ============================================================ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+
+    <div class="footer-brand">
+      <a href="#topo" class="brand brand-footer">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M4 27 L13 14 L19 22 L26 9 L36 27" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="26" cy="6.5" r="1.8" fill="currentColor"/>
+          <path d="M3 31c2.5 0 3.6-2 6-2s3.6 2 6 2 3.6-2 6-2 3.6 2 6 2 2.5-1.2 3.5-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Alentura</span>
+      </a>
+      <p>Empresa de Animação Turística · Mértola, Baixo Alentejo<br>
+      Registada no RNAAT ao abrigo do Decreto-Lei n.º 108/2009<br>
+      Guias bilingues certificados · Equipamento homologado · Seguros obrigatórios</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram da Alentura"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-instagram"></use></svg></a>
+        <a href="#" aria-label="Facebook da Alentura"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-facebook"></use></svg></a>
+      </div>
+    </div>
+
+    <nav class="footer-col" aria-label="Atividades">
+      <h4>Atividades</h4>
+      <ul>
+        <li>Paintball &amp; Escalada</li>
+        <li>Rappel &amp; Tirolesa</li>
+        <li>Arvorismo</li>
+        <li>Kayak &amp; BTT</li>
+        <li>Observação de Pássaros</li>
+        <li>Stargazing</li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="Pacotes">
+      <h4>Pacotes</h4>
+      <ul>
+        <li>Pack Adrenalina</li>
+        <li>Pack Natureza</li>
+        <li>Pack Família</li>
+        <li>Pack Teambuilding</li>
+        <li>Fim de Semana Completo</li>
+        <li>Pacote Escolar</li>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h4>Contactos</h4>
+      <ul>
+        <li><a href="mailto:info@alentura.pt">info@alentura.pt</a></li>
+        <li><a href="tel:+351912345678">+351 912 345 678</a></li>
+        <li>@alentura.oficial</li>
+        <li>Mértola, Alentejo</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© 2026 Alentura · Todos os direitos reservados</span>
+    <span>Registada no RNAAT · Decreto-Lei n.º 108/2009</span>
+  </div>
+</footer>
+
+<!-- ============================================================
+     MODAL DE ATIVIDADE — preenchido dinamicamente via JavaScript
+     ============================================================ -->
+<div class="modal-overlay" id="activityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" width="20" height="20"><use href="#icon-close"></use></svg>
+    </button>
+    <div class="modal-body" id="modalBody"><!-- preenchido via JavaScript --></div>
+  </div>
+</div>
+
+<button class="back-to-top" id="backToTop" aria-label="Voltar ao topo" hidden>
+  <svg viewBox="0 0 24 24" width="18" height="18"><use href="#icon-chevron-down" style="transform:rotate(180deg)"></use></svg>
+</button>
+
+<script>
+/* ===========================================================================
+   ALENTURA — SCRIPT PRINCIPAL
+   Empresa de Animação Turística · Mértola, Baixo Alentejo
+   JavaScript puro, sem bibliotecas externas.
+   Índice:
+     1. Dados            — atividades e pacotes
+     2. Utilitários       — funções genéricas reutilizáveis
+     3. Cabeçalho & menu  — scroll state, menu móvel
+     4. Scroll reveal     — animações de entrada ao fazer scroll
+     5. Atividades        — filtros, cartões, modal de detalhe
+     6. Pacotes           — cartões personalizáveis com preço dinâmico
+     7. Calendário         — disponibilidade de datas
+     8. Formulário        — validação e feedback de reserva
+     9. Botão voltar ao topo
+    10. Arranque
+   =========================================================================== */
+
+(function () {
+  'use strict';
+
+  /* =========================================================================
+     1. DADOS
+     ========================================================================= */
+
+  /** Metadados de cada categoria de atividade (rótulo + classe de cor) */
+  const CATEGORY_META = {
+    aventura: { label: 'Aventura', tagClass: 'tag-aventura' },
+    natureza: { label: 'Natureza', tagClass: 'tag-natureza' },
+    noturna:  { label: 'Noturnas & Gourmet', tagClass: 'tag-noturna' }
+  };
+
+  /** Pontuação numérica de cada nível de dificuldade, usada para desenhar os pontos */
+  const DIFFICULTY_LEVELS = { 'Fácil': 1, 'Moderado': 2, 'Difícil': 3 };
+
+  const ACTIVITIES = [
+    {
+      name: 'Paintball', dur: '2h', price: '25€/pessoa', cat: 'aventura',
+      dificuldade: 'Moderado', idadeMin: 12,
+      desc: 'Combate tático em zonas naturais delimitadas. Equipamento completo incluído: máscara, colete protetor e munições.',
+      details: {
+        grupo: 'Min. 6 · Máx. 20 pessoas',
+        inclui: 'Máscaras, coletes, munições, árbitro',
+        longa: 'O Paintball na Alentura decorre em zonas naturais delimitadas do Baixo Alentejo, aproveitando a cobertura vegetal mediterrânea para criar cenários únicos. Ideal para grupos de amigos, empresas e teambuilding.',
+        fotos: ['https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&q=80', 'https://images.unsplash.com/photo-1605296867424-35fc25c9212a?w=600&q=80', 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Experiência incrível! O campo é numa herdade linda e os monitores são super profissionais.', cite: 'João M., Lisboa' },
+          { txt: 'Fizemos o teambuilding aqui — superou todas as expectativas. Voltamos com certeza!', cite: 'Ana P., Porto' }
+        ]
+      }
+    },
+    {
+      name: 'Escalada em Rocha', dur: '3h', price: '35€/pessoa', cat: 'aventura',
+      dificuldade: 'Difícil', idadeMin: 10,
+      desc: 'Percursos de iniciação e intermédio nas formações rochosas do Alentejo. Guia e equipamento incluídos.',
+      details: {
+        grupo: 'Min. 2 · Máx. 10 pessoas',
+        inclui: 'Arnês, capacete, sapatilhas de escalada, guia',
+        longa: 'As paredes de xisto do Vale do Guadiana oferecem condições únicas para a prática da escalada, com vistas deslumbrantes sobre o rio e a planície alentejana. Os nossos guias certificados adaptam o percurso ao nível de cada grupo.',
+        fotos: ['https://images.unsplash.com/photo-1522163182402-834f871fd851?w=600&q=80', 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80', 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Nunca tinha escalado e foi muito mais fácil do que pensei. Guia excelente!', cite: 'Marta S., Évora' },
+          { txt: 'As paisagens lá em cima são de tirar o fôlego. Atividade memorável.', cite: 'Ricardo T., Faro' }
+        ]
+      }
+    },
+    {
+      name: 'Rappel', dur: '2h', price: '30€/pessoa', cat: 'aventura',
+      dificuldade: 'Moderado', idadeMin: 12,
+      desc: 'Descida em corda em paredes naturais de xisto com acompanhamento técnico. A partir dos 12 anos.',
+      details: {
+        grupo: 'Min. 2 · Máx. 8 pessoas',
+        inclui: 'Arnês, capacete, equipamento de descida, técnico',
+        longa: 'O rappel nas formações rochosas de xisto junto ao Guadiana combina adrenalina com paisagens únicas. Descidas de 15 a 35 metros com supervisão técnica certificada. Uma das atividades mais procuradas por quem visita Mértola.',
+        fotos: ['https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600&q=80', 'https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80', 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Adrenalina pura! O técnico foi sempre muito cuidadoso com a segurança.', cite: 'Paulo F., Setúbal' },
+          { txt: 'Fizemos com a família, os miúdos adoraram. Altamente recomendado!', cite: 'Carla V., Beja' }
+        ]
+      }
+    },
+    {
+      name: 'Slide / Tirolesa', dur: '1h30', price: '28€/pessoa', cat: 'aventura',
+      dificuldade: 'Fácil', idadeMin: 8,
+      desc: 'Travessia aérea espetacular sobre vales e ribeiras do Rio Guadiana com equipamento homologado.',
+      details: {
+        grupo: 'Min. 4 · Máx. 15 pessoas',
+        inclui: 'Arnês, capacete, luvas, operador',
+        longa: 'A tirolesa da Alentura atravessa um vale deslumbrante sobre o Rio Guadiana, com uma extensão de 150 metros e altura máxima de 20 metros. Vistas únicas sobre a paisagem alentejana num momento de pura adrenalina.',
+        fotos: ['https://images.unsplash.com/photo-1533130061792-64b345e4a833?w=600&q=80', 'https://images.unsplash.com/photo-1516802273409-68526ee1bdd6?w=600&q=80', 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Melhor atividade que fizemos em Portugal! Vista incrível sobre o Guadiana.', cite: 'Elena K., Madrid' },
+          { txt: 'Os miúdos não paravam de pedir para fazer outra vez!', cite: 'Nuno R., Lisboa' }
+        ]
+      }
+    },
+    {
+      name: 'Arvorismo', dur: '2h', price: '22€/pessoa', cat: 'aventura',
+      dificuldade: 'Fácil', idadeMin: 6,
+      desc: 'Percurso em altura entre árvores com pontes suspensas e plataformas. Certificado e apto desde os 6 anos.',
+      details: {
+        grupo: 'Min. 4 · Máx. 20 pessoas',
+        inclui: 'Arnês, capacete, monitores certificados',
+        longa: 'O percurso de arvorismo da Alentura tem 18 obstáculos distribuídos por 3 circuitos de diferentes dificuldades, garantindo diversão para todas as idades. Construído por especialistas e auditado anualmente para máxima segurança.',
+        fotos: ['https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=600&q=80', 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600&q=80', 'https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Perfeito para famílias! Os monitores foram fantásticos com as crianças.', cite: 'Sofia B., Coimbra' },
+          { txt: 'Fizemos com um grupo de 15 pessoas, toda a gente adorou!', cite: 'André L., Porto' }
+        ]
+      }
+    },
+    {
+      name: 'BTT & Cicloturismo', dur: '3–5h', price: '35€/pessoa', cat: 'natureza',
+      dificuldade: 'Moderado', idadeMin: 12,
+      desc: 'Percursos de 10 a 30km pelo Baixo Alentejo. Níveis fácil, médio e difícil. Bicicletas certificadas incluídas.',
+      details: {
+        grupo: 'Min. 2 · Máx. 12 pessoas',
+        inclui: 'Bicicleta certificada, capacete, guia, mapa',
+        longa: 'Os percursos de BTT e Cicloturismo da Alentura atravessam herdades, montados de sobro e zonas ribeirinhas do Guadiana. Três níveis de dificuldade permitem adaptar a experiência a grupos mistos, desde passeios familiares a saídas mais técnicas.',
+        fotos: ['https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80', 'https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?w=600&q=80', 'https://images.unsplash.com/photo-1473091534298-04dcbce3278c?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Percurso fantástico! Passei por paisagens que nunca teria encontrado sozinho.', cite: 'Miguel C., Braga' },
+          { txt: 'O guia conhece cada canto do Alentejo. Uma experiência autêntica!', cite: 'Laura H., Espanha' }
+        ]
+      }
+    },
+    {
+      name: 'Kayak no Guadiana', dur: '3–4h', price: '40€/pessoa', cat: 'natureza',
+      dificuldade: 'Fácil', idadeMin: 10,
+      desc: 'Descida e exploração do Rio Guadiana, kayak individual ou duplo. Avistamento de aves e paisagens únicas.',
+      details: {
+        grupo: 'Min. 2 · Máx. 14 pessoas',
+        inclui: 'Kayak, remo, colete salva-vidas, guia',
+        longa: 'O Rio Guadiana em Mértola oferece uma das experiências de kayak mais bonitas de Portugal. Percursos de 8 a 15km com paragens em praias fluviais. Excelente para avistamento de pássaros como o guarda-rios e a garça-real.',
+        fotos: ['https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80', 'https://images.unsplash.com/photo-1472745942893-4b9f730c7668?w=600&q=80', 'https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Descida inesquecível! Vimos um guarda-rios e uma garça-real. Maravilhoso.', cite: 'Diana F., Lisboa' },
+          { txt: 'Água cristalina, paisagem de sonho. Recomendo a toda a gente!', cite: 'Tomás P., Algarve' }
+        ]
+      }
+    },
+    {
+      name: 'Pedestrianismo', dur: '2–5h', price: '18€/pessoa', cat: 'natureza',
+      dificuldade: 'Fácil', idadeMin: null,
+      desc: 'Percursos homologados de 5 a 15km com interpretação da natureza e do território por guia certificado.',
+      details: {
+        grupo: 'Min. 2 · Máx. 20 pessoas',
+        inclui: 'Guia certificado, mapa do percurso, seguro',
+        longa: 'Os percursos pedestres da Alentura seguem trilhos históricos e naturais do Parque Natural do Vale do Guadiana. O guia interpreta a flora, a fauna e a história de Mértola, tornando cada caminhada numa viagem de descoberta.',
+        fotos: ['https://images.unsplash.com/photo-1551632811-561732d1e306?w=600&q=80', 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?w=600&q=80', 'https://images.unsplash.com/photo-1465101162946-4377e57745c3?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Aprendi mais sobre o Alentejo em 3 horas do que em anos de leituras!', cite: 'Isabel M., Porto' },
+          { txt: 'Guia extraordinário, conhecimento impressionante. Experiência muito especial.', cite: 'Francisco A., Lisboa' }
+        ]
+      }
+    },
+    {
+      name: 'Tiro com Arco', dur: '1h30', price: '20€/pessoa', cat: 'natureza',
+      dificuldade: 'Fácil', idadeMin: 8,
+      desc: 'Iniciação ao tiro com arco recurvo ao ar livre, com instrutor federado. Equipamento completo incluído.',
+      details: {
+        grupo: 'Min. 2 · Máx. 15 pessoas',
+        inclui: 'Arco, flechas, braçadeira, instrutor federado',
+        longa: 'A iniciação ao tiro com arco decorre num campo ao ar livre com alvos a várias distâncias. O instrutor federado ensina a técnica base em sessões progressivas. Atividade ideal para famílias, grupos escolares e eventos de teambuilding.',
+        fotos: ['https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=600&q=80', 'https://images.unsplash.com/photo-1619983081563-430f63602796?w=600&q=80', 'https://images.unsplash.com/photo-1464820453369-31d2c0b651af?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Os miúdos foram os primeiros a querer parar de brincar no telemóvel para isto!', cite: 'Rui S., Setúbal' },
+          { txt: 'Instrutor paciente e muito profissional. Acertei no alvo na primeira sessão!', cite: 'Beatriz N., Coimbra' }
+        ]
+      }
+    },
+    {
+      name: 'Observação de Pássaros', dur: '3h', price: '25€/pessoa', cat: 'natureza',
+      dificuldade: 'Fácil', idadeMin: null,
+      desc: 'Observação de aves endémicas e migratórias: cegonha-preta, águia-imperial, abetarda e peneireiro.',
+      details: {
+        grupo: 'Min. 2 · Máx. 10 pessoas',
+        inclui: 'Binóculos, guia ornitólogo, fichas de identificação',
+        longa: 'Mértola fica no coração de uma das melhores zonas de observação de aves da Península Ibérica. A Reserva Natural do Vale do Guadiana alberga espécies raras como a cegonha-preta, a águia-imperial-ibérica, a abetarda e o peneireiro-cinzento. O nosso guia ornitólogo certificado garante que não perdes nenhum detalhe.',
+        fotos: ['https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80', 'https://images.unsplash.com/photo-1416339442236-8ceb164046f8?w=600&q=80', 'https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Avistámos uma cegonha-preta! O guia conhecia os locais exatos. Experiência única.', cite: 'Werner K., Alemanha' },
+          { txt: 'Vim propositadamente de Madrid para esta saída. Valeu cada quilómetro!', cite: 'Carmen R., Madrid' }
+        ]
+      }
+    },
+    {
+      name: 'Turismo Equestre', dur: '1h – ½ dia', price: '45€+/pessoa', cat: 'natureza',
+      dificuldade: 'Moderado', idadeMin: 10,
+      desc: 'Passeios a cavalo por herdades alentejanas com cavalos lusitanos. Adaptado a principiantes e avançados.',
+      details: {
+        grupo: 'Min. 2 · Máx. 8 pessoas',
+        inclui: 'Cavalo lusitano, capacete, monitorização, seguro',
+        longa: 'Os passeios equestres da Alentura são realizados em parceria com criadores de cavalos lusitanos da região. Percursos por montados, olivais e zonas ribeirinhas com cavalos calmos e bem treinados. Uma experiência autenticamente alentejana.',
+        fotos: ['https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=600&q=80', 'https://images.unsplash.com/photo-1598974357801-cbca100e65d3?w=600&q=80', 'https://images.unsplash.com/photo-1450052590821-8bf91254a353?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Os cavalos são lindíssimos e muito dóceis. Passeio de sonho pelo Alentejo!', cite: 'Margarida V., Lisboa' },
+          { txt: 'Nunca tinha montado a cavalo. Os monitores foram incríveis com a minha filha.', cite: 'Pedro O., Évora' }
+        ]
+      }
+    },
+    {
+      name: 'Stargazing', dur: '2h30', price: '30€/pessoa', cat: 'noturna',
+      dificuldade: 'Fácil', idadeMin: null,
+      desc: 'Astronomia noturna com telescópio profissional, num dos locais com menor poluição luminosa da Europa.',
+      details: {
+        grupo: 'Min. 2 · Máx. 15 pessoas',
+        inclui: 'Telescópio profissional, laser de ponteiro, chá quente, guia astrónomo',
+        longa: 'O Baixo Alentejo é considerado um dos melhores locais da Europa para observação astronómica, com índices de poluição luminosa dos mais baixos do continente. A sessão inclui identificação de constelações, observação de planetas e nebulosas com telescópio de 12 polegadas, e uma introdução à mitologia das estrelas.',
+        fotos: ['https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=600&q=80', 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600&q=80', 'https://images.unsplash.com/photo-1520769945061-0a448c463865?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Vi Saturno com os anéis! Nunca pensei que fosse possível. Noite inesquecível.', cite: 'Luísa M., Coimbra' },
+          { txt: 'O guia astrónomo é apaixonante. Trouxe os filhos e todos ficámos boquiabertos.', cite: 'Jorge F., Porto' }
+        ]
+      }
+    },
+    {
+      name: 'Enoturismo & Gastronomia', dur: '3h', price: '45€/pessoa', cat: 'noturna',
+      dificuldade: 'Fácil', idadeMin: 18,
+      desc: 'Visita a adegas com prova de vinhos alentejanos, azeite e produtos locais. Com sommelier certificado.',
+      details: {
+        grupo: 'Min. 4 · Máx. 16 pessoas',
+        inclui: 'Prova de 4 vinhos, azeite, queijo, pão, sommelier',
+        longa: 'A sessão de enoturismo inclui visita guiada às caves e vinhas, seguida de prova comentada de 4 vinhos DOP Alentejo com harmonia de produtos gastronómicos locais. O sommelier certificado explica as características únicas do terroir alentejano.',
+        fotos: ['https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=600&q=80', 'https://images.unsplash.com/photo-1474722883778-792e7990302f?w=600&q=80', 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Descobri vinhos fantásticos que nunca encontraria numa loja. Muito obrigado!', cite: 'Hélène D., França' },
+          { txt: 'O sommelier é extraordinário. Aprendi imenso e bebi ainda mais!', cite: 'António C., Lisboa' }
+        ]
+      }
+    },
+    {
+      name: 'Jantar em Herdade', dur: '3h', price: '55€/pessoa', cat: 'noturna',
+      dificuldade: 'Fácil', idadeMin: null,
+      desc: 'Jantar tradicional alentejano ao ar livre em herdade parceira, com fogueira e música ao vivo.',
+      details: {
+        grupo: 'Min. 6 · Máx. 40 pessoas',
+        inclui: 'Jantar completo de 3 pratos, vinho, água, música ao vivo',
+        longa: 'O jantar em herdade é um dos momentos mais marcantes que a Alentura proporciona. Sob o céu estrelado do Alentejo, em torno de uma fogueira, partilham-se pratos tradicionais como migas, carne de porco preto e ensopado de borrego, com música ao vivo em instrumentos tradicionais alentejanos.',
+        fotos: ['https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=600&q=80', 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80', 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80'],
+        testemunhos: [
+          { txt: 'Uma noite mágica. A comida, o ambiente, a música... impossível esquecer.', cite: 'Valentina R., Itália' },
+          { txt: 'Melhor jantar da minha vida, e isso diz muito! Voltamos no próximo verão.', cite: 'Carlos M., Madrid' }
+        ]
+      }
+    }
+  ];
+
+  const PACKAGES = [
+    {
+      name: 'Pack Adrenalina', iconId: 'compass', basePrices: { activity: 55, meal: 15, stay: 40 },
+      desc: ['Paintball tático em zona natural', 'Rappel em rocha natural de xisto', 'Slide / Tirolesa sobre o Guadiana', 'Equipamento completo incluído', 'Guia técnico certificado'],
+      lunchItem: 'Almoço típico alentejano', stayItem: 'Alojamento em herdade parceira (1 noite)',
+      destaque: false
+    },
+    {
+      name: 'Pack Natureza', iconId: 'leaf', basePrices: { activity: 65, meal: 15, stay: 40 },
+      desc: ['Kayak no Rio Guadiana', 'Observação de Pássaros com ornitólogo', 'Caminhada interpretativa guiada', 'Guia bilingue PT/EN', 'Seguro e material incluídos'],
+      lunchItem: 'Almoço típico alentejano', stayItem: 'Alojamento em herdade parceira (1 noite)',
+      destaque: true, badge: '★ Mais Popular'
+    },
+    {
+      name: 'Pack Família Aventura', iconId: 'users', basePrices: { activity: 45, meal: 12, stay: 35 },
+      suffix: '/ adulto · crianças -35%',
+      desc: ['Arvorismo (apto desde os 6 anos)', 'Tiro com Arco com instrutor federado', 'Observação de Estrelas com telescópio', 'Guia pedagógico certificado', 'Seguro de acidentes incluído'],
+      lunchItem: 'Almoço familiar alentejano', stayItem: 'Alojamento em herdade parceira (1 noite)',
+      destaque: false
+    },
+    {
+      name: 'Pack Teambuilding', iconId: 'flag', basePrices: { activity: 80, meal: 20, stay: 50 },
+      desc: ['Paintball — competição por equipas', 'Escalada em grupo com parceiro', 'Facilitador de dinâmicas de grupo', 'Certificado de participação'],
+      lunchItem: 'Jantar em Herdade com fogueira', stayItem: 'Alojamento em herdade parceira (1 noite)',
+      destaque: false
+    },
+    {
+      name: 'Fim de Semana Completo', iconId: 'mountain', basePrices: { activity: 250, meal: 0, stay: 0 },
+      desc: ['2 dias · 5 atividades à escolha', 'Transfer e guia dedicado incluídos', 'Certificado de participação'],
+      lunchItem: 'Refeições tradicionais alentejanas', stayItem: 'Alojamento em herdade parceira',
+      destaque: false, allInclusive: true
+    },
+    {
+      name: 'Pacote Escolar', iconId: 'star', basePrices: { activity: 15, meal: 8, stay: 0 },
+      suffix: '/ aluno',
+      desc: ['Pedestrianismo guiado e interpretativo', 'Observação de Pássaros educativa com fichas', 'Tiro com Arco com instrutor', 'Relatório pedagógico para a escola', 'Guia educativo certificado'],
+      lunchItem: 'Lanche escolar alentejano', stayItem: 'Opção de alojamento escolar (1 noite)',
+      destaque: false, noStay: true
+    }
+  ];
+
+  /** Disponibilidade do calendário: chave "ano-mês(0-based)" → lista de dias ocupados */
+  const OCUPADOS = {
+    '2026-3': [2, 4, 7, 9, 12],
+    '2026-4': [2, 4, 7, 9, 12, 16, 18, 21, 25, 28],
+    '2026-5': [1, 5, 8, 14, 20, 22, 27],
+    '2026-6': [3, 6, 10, 15, 19, 24, 28],
+    '2026-7': [2, 7, 11, 16, 20, 25, 29],
+    '2026-8': [4, 8, 13, 17, 22, 26]
+  };
+
+
+  /* =========================================================================
+     2. UTILITÁRIOS
+     ========================================================================= */
+
+  /** Atalho para document.querySelector */
+  const qs = (sel, ctx) => (ctx || document).querySelector(sel);
+  /** Atalho para document.querySelectorAll, devolvendo um array */
+  const qsa = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+  /** Limita a frequência de execução de uma função (ex.: scroll, resize) */
+  function throttle(fn, wait) {
+    let isWaiting = false;
+    return function (...args) {
+      if (isWaiting) return;
+      isWaiting = true;
+      window.requestAnimationFrame(() => {
+        fn.apply(this, args);
+        isWaiting = false;
+      });
+    };
+  }
+
+  /** Faz scroll suave até um elemento, compensando o cabeçalho fixo */
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+
+  /* =========================================================================
+     3. CABEÇALHO & MENU MÓVEL
+     ========================================================================= */
+
+  function initHeader() {
+    const header = qs('#siteHeader');
+    if (!header) return;
+
+    const updateHeaderState = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+    updateHeaderState();
+    window.addEventListener('scroll', throttle(updateHeaderState, 100));
+  }
+
+  function initMobileNav() {
+    const toggle = qs('#navToggle');
+    const nav = qs('#mainNav');
+    if (!toggle || !nav) return;
+
+    const closeMenu = () => {
+      toggle.classList.remove('is-active');
+      nav.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      toggle.classList.toggle('is-active', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Fecha o menu sempre que um link de navegação é escolhido
+    qsa('a', nav).forEach((link) => link.addEventListener('click', closeMenu));
+  }
+
+
+  /* =========================================================================
+     4. SCROLL REVEAL
+     ========================================================================= */
+
+  function initScrollReveal() {
+    const targets = qsa('[data-reveal]');
+    if (!targets.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -60px 0px' });
+
+    targets.forEach((el) => observer.observe(el));
+  }
+
+
+  /* =========================================================================
+     5. ATIVIDADES — filtros, cartões e modal de detalhe
+     ========================================================================= */
+
+  /** Devolve o HTML dos pontos de dificuldade (preenchidos de acordo com o nível) */
+  function buildDifficultyDots(level) {
+    const filled = DIFFICULTY_LEVELS[level] || 1;
+    let html = '';
+    for (let i = 1; i <= 3; i++) {
+      html += `<i class="${i <= filled ? 'is-filled' : ''}"></i>`;
+    }
+    return html;
+  }
+
+  /** Devolve o rótulo de idade mínima para o modal de detalhe */
+  function idadeLabel(activity) {
+    return activity.idadeMin ? `A partir dos ${activity.idadeMin} anos` : 'Todas as idades';
+  }
+
+  function buildActivityCard(activity, index) {
+    const meta = CATEGORY_META[activity.cat];
+    return `
+      <article class="activity-card" style="animation-delay:${(index % 6) * 60}ms">
+        <div class="activity-card-image">
+          <img src="${activity.details.fotos[0]}" alt="${activity.name}" loading="lazy">
+          <span class="activity-tag ${meta.tagClass}">${meta.label}</span>
+          <span class="activity-duration-badge">
+            <svg width="12" height="12"><use href="#icon-clock"></use></svg>${activity.dur}
+          </span>
+        </div>
+        <div class="activity-card-body">
+          <h3 class="activity-card-title">${activity.name}</h3>
+          <p class="activity-card-desc">${activity.desc}</p>
+          <div class="activity-card-meta">
+            <span class="activity-price">${activity.price.split('/')[0]}<small> / ${activity.price.split('/')[1] || 'pessoa'}</small></span>
+            <span class="difficulty">${activity.dificuldade}<span class="difficulty-dots">${buildDifficultyDots(activity.dificuldade)}</span></span>
+          </div>
+          <button type="button" class="card-more-btn" data-activity-index="${index}">
+            Ver mais <svg width="14" height="14"><use href="#icon-arrow-right"></use></svg>
+          </button>
+        </div>
+      </article>`;
+  }
+
+  function renderActivities(filterCat) {
+    const grid = qs('#activitiesGrid');
+    if (!grid) return;
+
+    const filtered = ACTIVITIES
+      .map((activity, index) => ({ activity, index }))
+      .filter(({ activity }) => filterCat === 'all' || activity.cat === filterCat);
+
+    grid.innerHTML = filtered.length
+      ? filtered.map(({ activity, index }) => buildActivityCard(activity, index)).join('')
+      : '<p class="no-results">Não há atividades nesta categoria de momento.</p>';
+  }
+
+  function initActivityFilters() {
+    const tabs = qs('#catTabs');
+    if (!tabs) return;
+
+    tabs.addEventListener('click', (event) => {
+      const btn = event.target.closest('.filter-tab');
+      if (!btn) return;
+
+      qsa('.filter-tab', tabs).forEach((t) => {
+        t.classList.remove('is-active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      renderActivities(btn.dataset.cat);
+    });
+  }
+
+  /* ---------- Modal de detalhe de atividade ---------- */
+
+  let lastFocusedElement = null;
+
+  function buildTestimonialsHTML(testemunhos) {
+    return testemunhos.map((t) => `
+      <blockquote class="testimonial">
+        “${t.txt}”
+        <cite>— ${t.cite}</cite>
+      </blockquote>`).join('');
+  }
+
+  function buildModalContent(activity, index) {
+    const meta = CATEGORY_META[activity.cat];
+    const [priceValue, priceUnit] = activity.price.split('/');
+    return `
+      <span class="activity-tag is-static ${meta.tagClass}">${meta.label}</span>
+      <h2 id="modalTitle" class="modal-title">${activity.name}</h2>
+      <div class="modal-meta-row">
+        <span><svg width="15" height="15"><use href="#icon-clock"></use></svg>${activity.dur}</span>
+        <span><svg width="15" height="15"><use href="#icon-users"></use></svg>${activity.details.grupo}</span>
+        <span><svg width="15" height="15"><use href="#icon-tag"></use></svg>${activity.price}</span>
+      </div>
+
+      <div class="modal-gallery">
+        <div class="modal-gallery-main"><img src="${activity.details.fotos[0]}" alt="${activity.name}" loading="lazy"></div>
+        <div class="modal-gallery-thumbs">
+          <div><img src="${activity.details.fotos[1]}" alt="${activity.name}" loading="lazy"></div>
+          <div><img src="${activity.details.fotos[2]}" alt="${activity.name}" loading="lazy"></div>
+        </div>
+      </div>
+
+      <p class="modal-desc">${activity.details.longa}</p>
+
+      <div class="modal-info-grid">
+        <div class="modal-info-item">
+          <span class="modal-info-label"><svg width="13" height="13"><use href="#icon-gear"></use></svg>Equipamento incluído</span>
+          <span class="modal-info-value">${activity.details.inclui}</span>
+        </div>
+        <div class="modal-info-item">
+          <span class="modal-info-label"><svg width="13" height="13"><use href="#icon-shield"></use></svg>Idade mínima</span>
+          <span class="modal-info-value">${idadeLabel(activity)}</span>
+        </div>
+        <div class="modal-info-item">
+          <span class="modal-info-label"><svg width="13" height="13"><use href="#icon-clock"></use></svg>Duração</span>
+          <span class="modal-info-value">${activity.dur}</span>
+        </div>
+        <div class="modal-info-item">
+          <span class="modal-info-label"><svg width="13" height="13"><use href="#icon-users"></use></svg>Participantes</span>
+          <span class="modal-info-value">${activity.details.grupo}</span>
+        </div>
+      </div>
+
+      <div class="modal-testimonials">
+        <p class="testimonial-title">O que dizem os participantes</p>
+        ${buildTestimonialsHTML(activity.details.testemunhos)}
+      </div>
+
+      <div class="modal-price-row">
+        <span class="modal-price">${priceValue}<small> / ${priceUnit || 'pessoa'}</small></span>
+      </div>
+
+      <button type="button" class="btn btn-forest modal-book-btn" data-book-activity="${index}">
+        Reservar ${activity.name}
+        <svg width="16" height="16"><use href="#icon-arrow-right"></use></svg>
+      </button>`;
+  }
+
+  function openActivityModal(index) {
+    const activity = ACTIVITIES[index];
+    const overlay = qs('#activityModal');
+    const body = qs('#modalBody');
+    if (!activity || !overlay || !body) return;
+
+    body.innerHTML = buildModalContent(activity, index);
+
+    lastFocusedElement = document.activeElement;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => overlay.classList.add('is-open'));
+    qs('#modalClose').focus();
+  }
+
+  function closeActivityModal() {
+    const overlay = qs('#activityModal');
+    if (!overlay || overlay.hidden) return;
+
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    setTimeout(() => { overlay.hidden = true; }, 300);
+
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }
+
+  function initActivityModal() {
+    const grid = qs('#activitiesGrid');
+    const overlay = qs('#activityModal');
+    if (!grid || !overlay) return;
+
+    grid.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-activity-index]');
+      if (btn) openActivityModal(Number(btn.dataset.activityIndex));
+    });
+
+    qs('#modalClose').addEventListener('click', closeActivityModal);
+
+    // Fecha ao clicar fora do painel
+    overlay.addEventListener('click', (event) => {
+      if (event.target === overlay) closeActivityModal();
+    });
+
+    // Fecha com a tecla Escape
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && overlay.classList.contains('is-open')) closeActivityModal();
+    });
+
+    // Botão "Reservar" dentro do modal — liga à secção de reservas
+    qs('#modalBody').addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-book-activity]');
+      if (!btn) return;
+      closeActivityModal();
+      selectIndividualActivityInForm();
+      scrollToSection('reservas');
+    });
+  }
+
+  function selectIndividualActivityInForm() {
+    const select = qs('#packSelect');
+    if (!select) return;
+    const option = Array.from(select.options).find((o) => o.text === 'Atividade individual');
+    if (option) select.value = option.value;
+  }
+
+
+  /* =========================================================================
+     6. PACOTES — cartões personalizáveis com preço dinâmico
+     ========================================================================= */
+
+  /** Estado de personalização de cada pacote: { meal: bool, stay: bool } */
+  const packageState = {};
+
+  function calcPackagePrice(pack, state) {
+    if (pack.allInclusive) return pack.basePrices.activity;
+    let total = pack.basePrices.activity;
+    if (state.meal) total += pack.basePrices.meal;
+    if (state.stay) total += pack.basePrices.stay;
+    return total;
+  }
+
+  function buildPackageItems(pack, state) {
+    const items = pack.desc.map((text) => ({ kind: 'base', text }));
+    if (pack.allInclusive) {
+      items.push({ kind: 'included', text: pack.lunchItem });
+      items.push({ kind: 'included', text: pack.stayItem });
+    } else {
+      items.push(state.meal
+        ? { kind: 'included', text: pack.lunchItem }
+        : { kind: 'optional', text: 'Refeição: adicionar' });
+      if (!pack.noStay) {
+        items.push(state.stay
+          ? { kind: 'included', text: pack.stayItem }
+          : { kind: 'optional', text: 'Estadia: adicionar' });
+      }
+    }
+    return items;
+  }
+
+  function buildPackageItemsHTML(items) {
+    return items.map((item) => {
+      if (item.kind === 'optional') {
+        return `<li class="is-optional"><svg width="13" height="13"><use href="#icon-tag"></use></svg>${item.text}</li>`;
+      }
+      const label = item.kind === 'included' ? `<strong>${item.text}</strong>` : item.text;
+      return `<li><svg width="13" height="13"><use href="#icon-check"></use></svg>${label}</li>`;
+    }).join('');
+  }
+
+  function buildOptionButtons(index, pack, state) {
+    const isNone = !state.meal && !state.stay;
+    const isStay = state.stay && !state.meal;
+    const isMeal = state.meal && !state.stay;
+    const isAll = state.meal && state.stay;
+
+    let html = `<button type="button" class="opt-btn${isNone ? ' is-active' : ''}" data-pack-index="${index}" data-option="none">Só atividade</button>`;
+    if (!pack.noStay) html += `<button type="button" class="opt-btn${isStay ? ' is-active' : ''}" data-pack-index="${index}" data-option="stay">+ Estadia</button>`;
+    html += `<button type="button" class="opt-btn${isMeal ? ' is-active' : ''}" data-pack-index="${index}" data-option="meal">+ Refeição</button>`;
+    if (!pack.noStay) html += `<button type="button" class="opt-btn${isAll ? ' is-active' : ''}" data-pack-index="${index}" data-option="all">Tudo incluído</button>`;
+    return html;
+  }
+
+  function buildPackageCard(pack, index, state) {
+    const price = calcPackagePrice(pack, state);
+    const suffix = pack.suffix || '/ pessoa';
+    const items = buildPackageItems(pack, state);
+    const btnClass = pack.destaque ? 'btn-gold' : 'btn-outline-forest';
+
+    return `
+      <article class="package-card${pack.destaque ? ' is-featured' : ''}" id="package-card-${index}">
+        ${pack.badge ? `<span class="package-badge">${pack.badge}</span>` : ''}
+        <div class="package-icon"><svg width="26" height="26"><use href="#icon-${pack.iconId}"></use></svg></div>
+        <h3 class="package-name">${pack.name}</h3>
+        <div class="package-price-row">
+          <span class="package-price" id="package-price-${index}">${price}</span>
+          <span class="package-price-currency">€</span>
+          <span class="package-price-suffix">${suffix}</span>
+        </div>
+        ${pack.allInclusive
+          ? `<div class="package-allinclusive"><svg width="16" height="16"><use href="#icon-check"></use></svg>Tudo incluído — estadia, refeições e atividades</div>`
+          : `<div class="package-options">
+               <p class="package-options-title">Personaliza o teu pacote</p>
+               <div class="option-row">${buildOptionButtons(index, pack, state)}</div>
+             </div>`}
+        <ul class="package-items">${buildPackageItemsHTML(items)}</ul>
+        <button type="button" class="btn ${btnClass} package-btn" data-select-pack="${index}">Reservar este pacote</button>
+      </article>`;
+  }
+
+  function renderPackages() {
+    const grid = qs('#packagesGrid');
+    if (!grid) return;
+
+    grid.innerHTML = PACKAGES.map((pack, index) => {
+      if (!packageState[index]) packageState[index] = { meal: false, stay: false };
+      return buildPackageCard(pack, index, packageState[index]);
+    }).join('');
+  }
+
+  /** Atualiza apenas o preço, as opções e a lista de um cartão (sem reconstruir tudo) */
+  function updatePackageCard(index) {
+    const pack = PACKAGES[index];
+    const state = packageState[index];
+    const card = qs(`#package-card-${index}`);
+    if (!card) return;
+
+    const priceEl = qs(`#package-price-${index}`, card);
+    const newPrice = calcPackagePrice(pack, state);
+    priceEl.classList.add('is-updating');
+    setTimeout(() => {
+      priceEl.textContent = newPrice;
+      priceEl.classList.remove('is-updating');
+    }, 180);
+
+    qsa('.opt-btn', card).forEach((btn) => {
+      const opt = btn.dataset.option;
+      const active =
+        (opt === 'none' && !state.meal && !state.stay) ||
+        (opt === 'stay' && state.stay && !state.meal) ||
+        (opt === 'meal' && state.meal && !state.stay) ||
+        (opt === 'all' && state.meal && state.stay);
+      btn.classList.toggle('is-active', active);
+    });
+
+    const list = qs('.package-items', card);
+    if (list) list.innerHTML = buildPackageItemsHTML(buildPackageItems(pack, state));
+  }
+
+  function selectPackageInForm(packName) {
+    const select = qs('#packSelect');
+    if (!select) return;
+    const option = Array.from(select.options).find((o) => o.text === packName);
+    if (option) select.value = option.value;
+  }
+
+  function initPackages() {
+    renderPackages();
+    const grid = qs('#packagesGrid');
+    if (!grid) return;
+
+    grid.addEventListener('click', (event) => {
+      const optBtn = event.target.closest('[data-pack-index]');
+      if (optBtn) {
+        const index = Number(optBtn.dataset.packIndex);
+        const option = optBtn.dataset.option;
+        packageState[index] = {
+          meal: option === 'meal' || option === 'all',
+          stay: option === 'stay' || option === 'all'
+        };
+        updatePackageCard(index);
+        return;
+      }
+
+      const selectBtn = event.target.closest('[data-select-pack]');
+      if (selectBtn) {
+        const pack = PACKAGES[Number(selectBtn.dataset.selectPack)];
+        selectPackageInForm(pack.name);
+        scrollToSection('reservas');
+      }
+    });
+  }
+
+
+  /* =========================================================================
+     7. CALENDÁRIO DE DISPONIBILIDADE
+     ========================================================================= */
+
+  const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+  const today = new Date();
+  let calState = { year: today.getFullYear(), month: today.getMonth() };
+
+  function renderCalendar() {
+    const daysEl = qs('#calDays');
+    const labelEl = qs('#calMonthLabel');
+    const titleEl = qs('#calTitle');
+    if (!daysEl || !labelEl || !titleEl) return;
+
+    const { year, month } = calState;
+    const occupied = OCUPADOS[`${year}-${month}`] || [];
+
+    labelEl.textContent = `${MESES[month]} ${year}`;
+    titleEl.textContent = `Disponibilidade — ${MESES[month]} ${year}`;
+
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const offset = firstWeekday === 0 ? 6 : firstWeekday - 1; // semana começa em segunda-feira
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+    let html = '';
+    for (let i = 0; i < offset; i++) html += '<span class="calendar-day is-empty"></span>';
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const isPast = new Date(year, month, day) < startOfToday;
+      const isOccupied = isPast || occupied.includes(day);
+      const stateClass = isOccupied ? 'is-occupied' : 'is-available';
+      html += `<button type="button" class="calendar-day ${stateClass}" ${isOccupied ? 'disabled' : ''} data-day="${day}" data-month="${month}" data-year="${year}">${day}</button>`;
+    }
+    daysEl.innerHTML = html;
+  }
+
+  function changeCalendarMonth(delta) {
+    calState.month += delta;
+    if (calState.month < 0) { calState.month = 11; calState.year -= 1; }
+    if (calState.month > 11) { calState.month = 0; calState.year += 1; }
+    renderCalendar();
+  }
+
+  function initCalendar() {
+    renderCalendar();
+
+    const prevBtn = qs('#calPrev');
+    const nextBtn = qs('#calNext');
+    if (prevBtn) prevBtn.addEventListener('click', () => changeCalendarMonth(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => changeCalendarMonth(1));
+
+    const daysEl = qs('#calDays');
+    if (daysEl) {
+      daysEl.addEventListener('click', (event) => {
+        const day = event.target.closest('.calendar-day.is-available');
+        if (!day) return;
+
+        qsa('.calendar-day.is-selected').forEach((d) => d.classList.remove('is-selected'));
+        day.classList.add('is-selected');
+
+        const month = String(Number(day.dataset.month) + 1).padStart(2, '0');
+        const dayNum = String(day.dataset.day).padStart(2, '0');
+        const dateInput = qs('#dateInput');
+        if (dateInput) dateInput.value = `${day.dataset.year}-${month}-${dayNum}`;
+      });
+    }
+  }
+
+
+  /* =========================================================================
+     8. FORMULÁRIO DE RESERVA
+     ========================================================================= */
+
+  function validateForm(form) {
+    let isValid = true;
+    let firstInvalidField = null;
+
+    qsa('[required]', form).forEach((field) => {
+      const wrap = field.closest('.form-field');
+      const fieldIsValid = field.checkValidity();
+      if (wrap) wrap.classList.toggle('has-error', !fieldIsValid);
+      if (!fieldIsValid) {
+        isValid = false;
+        if (!firstInvalidField) firstInvalidField = field;
+      }
+    });
+
+    if (firstInvalidField) firstInvalidField.focus();
+    return isValid;
+  }
+
+  function showFormSuccess() {
+    const form = qs('#reservaForm');
+    const success = qs('#formSuccess');
+    if (!form || !success) return;
+    form.hidden = true;
+    success.hidden = false;
+    success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetForm() {
+    const form = qs('#reservaForm');
+    const success = qs('#formSuccess');
+    if (!form || !success) return;
+    form.reset();
+    qsa('.form-field', form).forEach((f) => f.classList.remove('has-error'));
+    success.hidden = true;
+    form.hidden = false;
+  }
+
+  function initBookingForm() {
+    const form = qs('#reservaForm');
+    if (!form) return;
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (validateForm(form)) showFormSuccess();
+    });
+
+    // Remove o estado de erro em tempo real, à medida que o utilizador corrige os campos
+    qsa('input, select, textarea', form).forEach((field) => {
+      field.addEventListener('input', () => {
+        if (field.checkValidity()) {
+          const wrap = field.closest('.form-field');
+          if (wrap) wrap.classList.remove('has-error');
+        }
+      });
+    });
+
+    const resetBtn = qs('#formReset');
+    if (resetBtn) resetBtn.addEventListener('click', resetForm);
+  }
+
+
+  /* =========================================================================
+     9. BOTÃO VOLTAR AO TOPO
+     ========================================================================= */
+
+  function initBackToTop() {
+    const btn = qs('#backToTop');
+    if (!btn) return;
+
+    btn.hidden = false;
+
+    const updateVisibility = () => btn.classList.toggle('is-visible', window.scrollY > 600);
+    updateVisibility();
+    window.addEventListener('scroll', throttle(updateVisibility, 100));
+
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+
+
+  /* =========================================================================
+     10. ARRANQUE
+     ========================================================================= */
+
+  function init() {
+    initHeader();
+    initMobileNav();
+    initScrollReveal();
+
+    renderActivities('all');
+    initActivityFilters();
+    initActivityModal();
+
+    initPackages();
+    initCalendar();
+    initBookingForm();
+    initBackToTop();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+
+</script>
+</body>
+</html>
